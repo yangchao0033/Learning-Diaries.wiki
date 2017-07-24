@@ -48,7 +48,10 @@ var lowQuality = canvas.toDataURL('image/jpeg', 0.1);
 ### 总结
 对于部分特殊控件的图像处理可能要会出现位置的异常，需要对对应的底层实现技术点进行剖析，倒推引起的原因。
 
-参考：
+### 参考：
+
 [HTML5 Canvas,WebGL,CSS Shaders,GLSL的暧昧关系](http://www.zhangxinxu.com/wordpress/2011/10/html5-canvas-webgl-css-shaders-glsl%E7%9A%84%E6%9A%A7%E6%98%A7%E5%85%B3%E7%B3%BB/)
+
 [egret](https://www.egret.com/)
+
 [dragonBone](http://dragonbones.com/cn/index.html)
