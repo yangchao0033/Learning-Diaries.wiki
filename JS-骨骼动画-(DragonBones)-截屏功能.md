@@ -50,3 +50,5 @@ var lowQuality = canvas.toDataURL('image/jpeg', 0.1);
 
 参考：
 [HTML5 Canvas,WebGL,CSS Shaders,GLSL的暧昧关系](http://www.zhangxinxu.com/wordpress/2011/10/html5-canvas-webgl-css-shaders-glsl%E7%9A%84%E6%9A%A7%E6%98%A7%E5%85%B3%E7%B3%BB/)
+[egret](https://www.egret.com/)
+[dragonBone](http://dragonbones.com/cn/index.html)
