@@ -40,5 +40,11 @@ var fullQuality = canvas.toDataURL('image/jpeg', 1.0); // 参数二控制图片�
 var mediumQuality = canvas.toDataURL('image/jpeg', 0.5);
 var lowQuality = canvas.toDataURL('image/jpeg', 0.1);
 ```
-* 由 Native 对使用这些资源进行布局渲染，并且控制截屏时用户信息、二维码等元素的展示
+* 由 Native 对使用这些资源进行布局渲染，并且控制截屏时用户信息、二维码等元素的展示，效果如图：
 ![骨骼动画](https://github.com/yangchao0033/Learning-Diaries/blob/master/Snip20170724_5.png)
+
+### 总结
+对于部分特殊控件的图像处理可能要会出现位置的异常，需要对对应的底层实现技术点进行剖析，倒推引起的原因。
+
+参考：
+[HTML5 Canvas,WebGL,CSS Shaders,GLSL的暧昧关系](http://www.zhangxinxu.com/wordpress/2011/10/html5-canvas-webgl-css-shaders-glsl%E7%9A%84%E6%9A%A7%E6%98%A7%E5%85%B3%E7%B3%BB/)
