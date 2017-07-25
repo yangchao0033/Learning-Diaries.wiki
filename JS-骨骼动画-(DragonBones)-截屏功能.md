@@ -6,7 +6,11 @@
 
 #### 解决思路及方案一：
 
-通过资料查阅，发现 WKWebView 在截图时比较特殊,需要调用 UIView 的分类，也就是 '- (nullable UIView *)snapshotViewAfterScreenUpdates:(BOOL)afterUpdates NS_AVAILABLE_IOS(7_0);'进行View图层的快照获取，推测和 WKWebView 的渲染原理相关。因为正常流程都是通过 UIGraphics 去捕捉 UIView 的上下文来生成 UIImage 对象，进而分享或保存到本地。
+通过资料查阅，发现 WKWebView 在截图时比较特殊,需要调用 UIView 的分类，也就是 
+```objc
+- (nullable UIView *)snapshotViewAfterScreenUpdates:(BOOL)afterUpdates NS_AVAILABLE_IOS(7_0);
+```
+进行View图层的快照获取，推测和 WKWebView 的渲染原理相关。因为正常流程都是通过 UIGraphics 去捕捉 UIView 的上下文来生成 UIImage 对象，进而分享或保存到本地。
 ```objc
 + (UIImage *)getSharingImageWithView:(UIView *)originView {
     UIImage *snapshotImage = nil;
@@ -36,6 +40,7 @@
 
 所以，我们采取了采取了双端结合的思路：
 * 由 JavaScript 通过 canvas 输出 base64 图片字符串，以及人物背景图片的URL
+JavaScript生成图片：
 ```js
 var fullQuality = canvas.toDataURL('image/jpeg', 1.0); // 参数二控制图片质量
 // data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ...9oADAMBAAIRAxEAPwD/AD/6AP/Z"
@@ -43,6 +48,7 @@ var mediumQuality = canvas.toDataURL('image/jpeg', 0.5);
 var lowQuality = canvas.toDataURL('image/jpeg', 0.1);
 ```
 
+native 解析图片：
 ```objc
 NSData *decodedImageData = [NSData dataWithContentsOfURL:[NSURL URLWithString:base64String]];
 UIImage *decodedImage = [UIImage imageWithData:decodedImageData
