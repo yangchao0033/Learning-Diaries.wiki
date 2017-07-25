@@ -42,6 +42,13 @@ var fullQuality = canvas.toDataURL('image/jpeg', 1.0); // 参数二控制图片�
 var mediumQuality = canvas.toDataURL('image/jpeg', 0.5);
 var lowQuality = canvas.toDataURL('image/jpeg', 0.1);
 ```
+
+```objc
+NSData *decodedImageData = [NSData dataWithContentsOfURL:[NSURL URLWithString:base64String]];
+UIImage *decodedImage = [UIImage imageWithData:decodedImageData
+                                         scale:[UIScreen mainScreen].scale];
+personImageView.image = decodedImage;
+```
 * 由 Native 对使用这些资源进行布局渲染，并且控制截屏时用户信息、二维码等元素的展示，效果如图：
 ![骨骼动画](https://github.com/yangchao0033/Learning-Diaries/blob/master/Snip20170724_5.png)
 
